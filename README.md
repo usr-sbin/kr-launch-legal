@@ -13,14 +13,17 @@
 ### 스크립트만 직접 실행하기
 
 ```bash
-# 1. 프로젝트 코드 스캔 (포함/제외 모듈과 근거 파일 확인)
+# 1. 프로젝트 코드 스캔 (포함/제외 모듈과 근거 파일 확인, 모노레포 지원)
 node scripts/scan_service.mjs path/to/your-project --format markdown
+
+# 코드 바깥에서 쓰는 기능을 수동으로 켜고 싶을 때
+node scripts/scan_service.mjs path/to/your-project --include payment-and-refund,analytics-and-cookies
 
 # 2. 생성된 법적 문서와 코드 교차 검증 (배포 전 엄격 모드)
 node scripts/verify_legal_docs.mjs path/to/your-project path/to/docs/legal
 
-# 3. 초안 단계 검증 ({{PLACEHOLDER}} 미입력은 경고로만 표시)
-node scripts/verify_legal_docs.mjs path/to/your-project path/to/docs/legal --allow-placeholders
+# 3. 초안 단계 검증 또는 기존 약관 대비 개정 비교 출력
+node scripts/verify_legal_docs.mjs path/to/your-project path/to/docs/legal --allow-placeholders --diff-against path/to/old-docs
 
 # 4. 전체 테스트 실행
 npm test
@@ -30,9 +33,9 @@ npm test
 
 웹사이트를 올릴 때 가장 흔한 실수는 두 가지입니다. 실제로 쓰는 외부 도구(GA4, OpenAI, 토스페이먼츠 등)를 약관에 빠뜨리거나, 반대로 무료 사이드프로젝트에 환불과 통신판매업 조항까지 그대로 복붙해 두는 경우입니다.
 
-`scripts/scan_service.mjs`는 프로덕션 코드와 `package.json`의 `dependencies`, `.env.example`만 읽어 10개 모듈을 전부 검사합니다. 테스트 폴더(`tests/`, `__mocks__/`), `devDependencies`, `README.md`, 실제 `.env` 파일은 읽지 않습니다. 근거가 없는 모듈은 제외 목록으로 빼서 보여주고, 코드 밖에서 쓰는 기능(예: 외부 태그 매니저)이 있을 때만 사용자가 직접 켤 수 있게 안내합니다.
+`scripts/scan_service.mjs`는 모노레포 하위 패키지를 포함한 프로덕션 코드, `package.json`의 `dependencies`, `.env.example`을 읽어 10개 모듈을 검사합니다. 테스트 폴더(`tests/`, `__mocks__/`), `devDependencies`, 코드 주석, `README.md`, 실제 `.env` 파일은 제외합니다. 근거가 없는 모듈은 제외 목록으로 빼서 보여주고, 코드 밖에서 쓰는 기능(예: 외부 태그 매니저, 수동 계좌이체)은 `--include` 옵션으로 직접 켤 수 있습니다.
 
-문서 초안이 만들어지면 `scripts/verify_legal_docs.mjs`가 코드와 문서를 대조합니다. 감지된 SDK가 문서에서 빠졌는지(`UNDECLARED_DETECTED_CAPABILITY`), 쓰지도 않는 결제나 광고 조항이 남아 있는지(`OVERINCLUDED_UNUSED_BOILERPLATE`), `홍길동`이나 `example.com` 같은 가짜 정보가 섞였는지(`FAKE_EXAMPLE_DATA`), 개인정보보호법 필수 항목이 비었는지 확인합니다.
+문서 초안이 만들어지면 `scripts/verify_legal_docs.mjs`가 코드와 문서를 대조합니다. 감지된 SDK가 해당 문서(`privacy-policy.md` 등)에서 빠졌는지(`UNDECLARED_DETECTED_CAPABILITY`), 쓰지도 않는 결제나 광고 조항이 남아 있는지(`OVERINCLUDED_UNUSED_BOILERPLATE`, 단 `"사용하지 않습니다"` 같은 부정 고지는 허용), `홍길동`이나 `example.com` 같은 가짜 정보가 섞였는지(`FAKE_EXAMPLE_DATA`), 개인정보보호법 필수 항목(안전성 확보 조치, 만 14세 미만 아동 고지 포함)이 비었는지 확인합니다. 기존 약관을 개정할 때는 `--diff-against`로 변경 요약을 바로 뽑을 수 있습니다.
 
 ## 전체 모듈 구성 (없으면 자동 제외)
 

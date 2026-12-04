@@ -27,15 +27,15 @@ Analyze the full set of Korean web-launch legal/operational modules against the 
 Run the zero-dependency service scanner on the target repository:
 
 ```bash
-node ./scripts/scan_service.mjs <project-root>
+node ./scripts/scan_service.mjs <project-root> [--format markdown] [--include mod1,mod2] [--exclude mod1]
 ```
 
 Inspect the JSON output:
-* `includedModules`: modules backed by file/line evidence.
+* `includedModules`: modules backed by file/line evidence (covers monorepo sub-packages and strips comments before scanning).
 * `omittedModules`: modules automatically pruned because no evidence was found.
 * `requiredOperatorFields`: fields that cannot be inferred from code (e.g., service name, operator name, support email, effective date; plus business registration fields **only** if `payment-and-refund` is included).
 
-If any `omittedModules` might still apply outside code (for example, external GTM scripts or manual bank transfers), note them briefly so the user can opt in.
+If the user uses tools outside code (for example, external GTM scripts or manual bank transfers), pass `--include <module-id>` to both `scan_service.mjs` and `verify_legal_docs.mjs`.
 
 ### Step 2: Collect Only Missing Operator Fields
 Check `package.json`, site config, or existing docs first. Only ask the user for fields still missing from `requiredOperatorFields`. If the user wants a draft immediately without supplying them yet, insert exact `{{...}}` tokens listed in [module-matrix.md](./references/module-matrix.md).
@@ -57,15 +57,16 @@ Keep the Korean clear and restrained (avoid bloated legalese when the project is
 Run the zero-dependency cross-verifier:
 
 ```bash
-node ./scripts/verify_legal_docs.mjs <project-root> <generated-docs-dir> [--allow-placeholders]
+node ./scripts/verify_legal_docs.mjs <project-root> <generated-docs-dir> [--allow-placeholders] [--include mod1] [--exclude mod2] [--diff-against old-docs-dir]
 ```
 
 Fix every error before replying:
-* `UNDECLARED_DETECTED_CAPABILITY`: Add the missing disclosure for a detected SDK/service.
-* `OVERINCLUDED_UNUSED_BOILERPLATE`: Remove clauses copied for unused features (payments, ads, UGC, AI, etc.).
-* `MISSING_REQUIRED_SECTION`: Add the missing mandatory Korean legal section.
+* `UNDECLARED_DETECTED_CAPABILITY`: Add the missing disclosure for a detected SDK/service in the required document (privacy vendors must appear in `privacy-policy.md`).
+* `OVERINCLUDED_UNUSED_BOILERPLATE`: Remove clauses copied for unused features (payments, ads, UGC, AI, etc.). Explicit negative disclaimers ("애드센스를 사용하지 않습니다") are allowed.
+* `MISSING_REQUIRED_SECTION`: Add the missing mandatory Korean PIPA/e-commerce section (including 안전성 확보 조치 and 만 14세 미만 아동 고지).
 * `FAKE_EXAMPLE_DATA`: Replace fabricated names/emails/business numbers with real values or `{{...}}` tokens.
 * `UNFILLED_PLACEHOLDER`: Highlight remaining `{{...}}` tokens for the user to fill before deployment (pass `--allow-placeholders` only for draft stage).
+* When updating existing policies, pass `--diff-against <old-docs-dir>` and include the revision comparison summary in your reply.
 
 ### Step 5: Present Transparent Launch Summary
 Report:
