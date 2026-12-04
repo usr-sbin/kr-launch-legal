@@ -8,7 +8,40 @@
 
 ### 에이전트 스킬로 추가
 
-이 저장소를 프로젝트의 `.agents/skills/kr-launch-legal/` (또는 사용 중인 에이전트의 전역 스킬 폴더)에 복사하면 됩니다. `SKILL.md` 형식을 지원하는 Antigravity, Codex, Claude Code 등에서 인식합니다.
+프로젝트 루트에서 사용 중인 에이전트의 스킬 폴더로 바로 클론하면 됩니다.
+
+```bash
+# Antigravity / Codex / Agent Skills 표준 경로
+git clone https://github.com/sungbin3120/kr-launch-legal.git .agents/skills/kr-launch-legal
+
+# Claude Code 경로
+git clone https://github.com/sungbin3120/kr-launch-legal.git .claude/skills/kr-launch-legal
+```
+
+### 실행 결과 예시
+
+`scan_service.mjs --format markdown`을 돌리면 코드 근거가 있는 모듈만 추리고 나머지는 제외 목록으로 보여줍니다.
+
+```markdown
+# 서비스 법적 문서 분석 결과 (dev-mbti)
+
+- 스캔 파일 수: 3개 (테스트·문서·주석·실제 .env 제외)
+- 서비스 유형 추정: **무료/개인 서비스**
+- 생성 권장 문서: `privacy-policy.md`, `terms-of-service.md`, `support-center.md`
+
+## 자동 포함 모듈
+- **개인정보처리방침 (필수)** (`core-privacy`): 기본 필수
+- **서비스 이용약관 (필수)** (`core-terms`): 기본 필수
+- **고객센터 · 문의 안내 (필수)** (`core-support`): 기본 필수
+- **인증 · 수집항목 · 탈퇴** (`auth-and-account`): GitHub OAuth [src/lib/auth.ts]
+- **개인정보 처리 위탁 · 국외 이전** (`overseas-transfer`): Upstash Redis [package.json]; Vercel [vercel.json]; GitHub (미국) [src/lib/auth.ts]
+
+## 자동 제외 모듈 (코드 미감지 — 외부 도구 사용 시 `--include`로 추가)
+- ~~유료 결제 · 청약철회 · 사업자 푸터~~ (`payment-and-refund`): 코드베이스에서 관련 SDK·라우트·설정 미감지
+- ~~커뮤니티 운영정책 (게시물/신고/제재)~~ (`ugc-operating-policy`): 코드베이스에서 관련 SDK·라우트·설정 미감지
+- ~~분석 · 광고 · 쿠키 배너~~ (`analytics-and-cookies`): 코드베이스에서 관련 SDK·라우트·설정 미감지
+- ~~AI 입력 데이터 처리 · 면책 고지~~ (`ai-processing`): 코드베이스에서 관련 SDK·라우트·설정 미감지
+```
 
 ### 스크립트만 직접 실행하기
 
