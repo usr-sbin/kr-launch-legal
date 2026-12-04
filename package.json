@@ -1,0 +1,21 @@
+{
+  "name": "kr-launch-legal",
+  "version": "1.0.0",
+  "description": "Zero-dependency Agent Skill that scans a web project codebase, prunes unused legal modules, generates Korean launch policies, and cross-verifies code-to-policy consistency.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/run_tests.mjs"
+  },
+  "keywords": [
+    "agent-skill",
+    "korean",
+    "privacy-policy",
+    "terms-of-service",
+    "legal",
+    "launch"
+  ]
+}

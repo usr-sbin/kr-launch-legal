@@ -1,0 +1,11 @@
+{
+  "name": "simple-color-tool",
+  "dependencies": {
+    "next": "15.0.0",
+    "react": "19.0.0"
+  },
+  "devDependencies": {
+    "openai": "4.0.0",
+    "stripe": "16.0.0"
+  }
+}

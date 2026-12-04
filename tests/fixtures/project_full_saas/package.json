@@ -1,0 +1,10 @@
+{
+  "name": "ai-study-saas",
+  "dependencies": {
+    "next": "15.0.0",
+    "@tosspayments/payment-sdk": "1.9.0",
+    "openai": "4.70.0",
+    "@supabase/supabase-js": "2.45.0",
+    "@aws-sdk/client-s3": "3.600.0"
+  }
+}

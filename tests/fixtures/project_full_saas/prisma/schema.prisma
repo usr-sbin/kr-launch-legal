@@ -1,0 +1,9 @@
+model Post {
+  id Int @id @default(autoincrement())
+  title String
+}
+
+model Comment {
+  id Int @id @default(autoincrement())
+  body String
+}
