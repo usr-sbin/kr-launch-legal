@@ -12,11 +12,25 @@
 
 ```bash
 # Antigravity / Codex / Agent Skills 표준 경로
-git clone https://github.com/sungbin3120/kr-launch-legal.git .agents/skills/kr-launch-legal
+git clone https://github.com/usr-sbin/kr-launch-legal.git .agents/skills/kr-launch-legal
 
 # Claude Code 경로
-git clone https://github.com/sungbin3120/kr-launch-legal.git .claude/skills/kr-launch-legal
+git clone https://github.com/usr-sbin/kr-launch-legal.git .claude/skills/kr-launch-legal
+
+# Cursor 경로
+git clone https://github.com/usr-sbin/kr-launch-legal.git .cursor/skills/kr-launch-legal
 ```
+
+설치 후에는 사용 중인 AI 툴의 호출 기호로 바로 불러오거나, 자연어로 배포 전 법적 문서 작성을 요청하면 자동으로 적용됩니다.
+
+| AI 툴 | 직접 호출 | 예시 프롬프트 |
+| :--- | :--- | :--- |
+| Antigravity | `/kr-launch-legal` | `/kr-launch-legal 이 프로젝트 코드 스캔해서 필요한 법적 문서 만들어줘` |
+| Claude Code | `/kr-launch-legal` | `/kr-launch-legal 개인정보처리방침이랑 이용약관 초안 만들고 검증해줘` |
+| Codex | `$kr-launch-legal` | `$kr-launch-legal 코드 기준으로 약관 문서 생성하고 누락 체크해줘` |
+| Cursor | `/kr-launch-legal` | `/kr-launch-legal 배포 전 필요한 정책 문서들 정리해줘` |
+
+모든 프로젝트에서 공통으로 쓰려면 프로젝트 폴더 대신 전역 스킬 경로(`~/.agents/skills/kr-launch-legal` 또는 `~/.claude/skills/kr-launch-legal`)에 클론해 두면 됩니다.
 
 ### 실행 결과 예시
 
